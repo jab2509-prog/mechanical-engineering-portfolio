@@ -235,6 +235,7 @@
         <span>PID control</span>
         <span>Inertia matching</span>
         <span>Gear ratio design</span>
+        <span>Arduino</span>
         <span>Machining</span>
         <span>3D printing</span>
       </div>
@@ -267,6 +268,25 @@
           <ul class="points">
             <li><strong>Inertia matching:</strong> comparing the inertia of the motor with that of the linkage it drives.</li>
             <li><strong>Maximum torque:</strong> checking the torque the linkage needs against what the motor can deliver.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Electronics and calibration</h3>
+      <div class="grid">
+        <div class="card-body">
+          <h3 style="margin-top:0">Electronics</h3>
+          <ul class="points">
+            <li><strong>Arduino:</strong> runs the control code.</li>
+            <li><strong>Motor driver:</strong> powers the Pololu motor from the Arduino's commands.</li>
+            <li><strong>Limit switch:</strong> resets the encoder whenever the linkage reaches the hard stop, giving it a known zero position.</li>
+          </ul>
+        </div>
+        <div class="card-body">
+          <h3 style="margin-top:0">Calibration and control</h3>
+          <ul class="points">
+            <li><strong>Position calibration:</strong> the motor encoder was used to calibrate the position of each button.</li>
+            <li><strong>Press timing:</strong> the PID controller was used to decide when to press.</li>
           </ul>
         </div>
       </div>
