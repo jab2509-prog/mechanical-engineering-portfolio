@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joseph Berbner — Mechanical Engineering Portfolio</title>
-  <meta name="description" content="Mechanical engineering projects: a linear actuator for bike vibration isolation, a PID-controlled four-bar linkage, an injection-molded toy car, and a custom speculum holder.">
+  <meta name="description" content="Mechanical engineering projects: a linear actuator for bike vibration isolation, an injection-molded toy car, a PID-controlled four-bar linkage, and a custom speculum holder.">
   <style>
     :root {
       --bg: #f5f4f0;
@@ -70,8 +70,8 @@
     <p>Hands-on mechanical design, controls, and manufacturing. Four projects covering motion control, vibration isolation, molding, and medical device design.</p>
     <nav class="index">
       <a href="#actuator">01 · Bike Linear Actuator</a>
-      <a href="#linkage">02 · Four-Bar Linkage</a>
-      <a href="#toy-car">03 · Injection-Molded Toy Car</a>
+      <a href="#toy-car">02 · Injection-Molded Toy Car</a>
+      <a href="#linkage">03 · Four-Bar Linkage</a>
       <a href="#speculum">04 · Speculum Holder</a>
     </nav>
   </div>
@@ -84,8 +84,9 @@
     <div class="wrap">
       <p class="eyebrow">Project 01 · Mechatronics</p>
       <h2>Linear Actuator for Bike Vibration Isolation</h2>
-      <p class="lede">A motorized linear actuator mounted in the seat tube of a bicycle to reduce the road vibration reaching the rider.</p>
+      <p class="lede">A motorized linear actuator that reduces the road vibration reaching the rider, attached to the seat post with a custom 3D-printed mounting bracket and spacers.</p>
       <div class="meta">
+        <span>Custom 3D-printed bracket</span>
         <span>Lead screw</span>
         <span>Linear rail</span>
         <span>DC gear motor</span>
@@ -94,13 +95,21 @@
 
       <div class="grid">
         <figure>
-          <img src="media/actuator-diagram.webp" alt="Labeled CAD-style render of the linear actuator on a bicycle frame showing rail, carriage, lead screw, motor, Arduino and gears">
-          <figcaption>Labeled assembly: linear rail, carriage, lead screw, lead-screw motor, Arduino sensor, and gears.</figcaption>
+          <img src="media/actuator-diagram.webp" alt="Labeled CAD-style render of the linear actuator on a bicycle frame showing support bracket, spacers, mounting frame, rail, carriage, lead screw, motor, Arduino and gears">
+          <figcaption>Labeled assembly. The support bracket and its spacers, left of the mounting frame, attach the actuator to the bike.</figcaption>
         </figure>
         <figure>
           <img src="media/actuator-bike.webp" alt="Linear actuator mounted on the seat tube of a gravel bike with a saddle on top">
           <figcaption>Installed on the bike, under the saddle.</figcaption>
         </figure>
+      </div>
+
+      <h3>Custom mounting</h3>
+      <div class="card-body" style="border-left:4px solid var(--accent)">
+        <ul class="points" style="margin-top:0">
+          <li><strong>Custom 3D-printed bracket:</strong> attaches the actuator to the bike's seat post.</li>
+          <li><strong>Spacers:</strong> sit between the bracket and the perforated mounting frame, holding the actuator clear of the bike and in line with it.</li>
+        </ul>
       </div>
 
       <figure style="margin-top:20px">
@@ -114,8 +123,7 @@
       <h3>How it works</h3>
       <div class="card-body">
         <ul class="points">
-          <li>A lead screw driven by a gear motor moves a carriage along a linear rail, changing the height of the seat-tube section.</li>
-          <li>A perforated mounting frame and support bracket carry the actuator to the frame and keep it aligned.</li>
+          <li>A lead screw driven by a gear motor moves a carriage along a linear rail, changing the height of the saddle.</li>
           <li>A six-axis IMU measures acceleration. A low-pass filter removes sensor noise from that signal before it is used to drive the motor.</li>
         </ul>
       </div>
@@ -123,47 +131,9 @@
   </section>
 
   <!-- 02 -->
-  <section class="project" id="linkage">
-    <div class="wrap">
-      <p class="eyebrow">Project 02 · Controls &amp; Mechanisms</p>
-      <h2>Four-Bar Linkage with PID Control</h2>
-      <p class="lede">A four-bar linkage driven under closed-loop PID control to press buttons on a playing field, positioning the end effector accurately onto each target.</p>
-      <div class="meta">
-        <span>Four-bar linkage</span>
-        <span>PID control</span>
-        <span>Controller tuning</span>
-        <span>Actuation</span>
-      </div>
-
-      <div class="grid">
-        <figure>
-          <img src="media/linkage.webp" alt="Four-bar linkage mounted above a playing field with blue and red buttons and a yellow pair of buttons">
-          <figcaption>The linkage above the playing field, with a lever arm reaching the buttons.</figcaption>
-        </figure>
-        <figure>
-          <video controls preload="metadata" playsinline>
-            <source src="media/linkage-video.mp4" type="video/mp4">
-            Your browser does not support embedded video.
-          </video>
-          <figcaption>Linkage in motion.</figcaption>
-        </figure>
-      </div>
-
-      <h3>What I did</h3>
-      <div class="card-body">
-        <ul class="points">
-          <li>Designed the four-bar linkage geometry so the coupler point traces the path needed to reach each button.</li>
-          <li>Implemented a PID position controller and tuned the gains on hardware to reduce overshoot and settle quickly on each target.</li>
-          <li>Achieved 95 presses in one minute with 100% accuracy under the game's defined rules.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 -->
   <section class="project" id="toy-car">
     <div class="wrap">
-      <p class="eyebrow">Project 03 · Manufacturing · MECE E3610</p>
+      <p class="eyebrow">Project 02 · Manufacturing · MECE E3610</p>
       <h2>Injection-Molded Toy Car (Bugatti Type 35)</h2>
       <p class="lede">A team project for Materials and Processes in Manufacturing: a toy car modeled on the Bugatti Type 35, with each part made by a different process.</p>
       <div class="meta">
@@ -251,6 +221,44 @@
         </ul>
       </div>
 
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="project" id="linkage">
+    <div class="wrap">
+      <p class="eyebrow">Project 03 · Controls &amp; Mechanisms</p>
+      <h2>Four-Bar Linkage with PID Control</h2>
+      <p class="lede">A four-bar linkage driven under closed-loop PID control to press buttons on a playing field, positioning the end effector accurately onto each target.</p>
+      <div class="meta">
+        <span>Four-bar linkage</span>
+        <span>PID control</span>
+        <span>Controller tuning</span>
+        <span>Actuation</span>
+      </div>
+
+      <div class="grid">
+        <figure>
+          <img src="media/linkage.webp" alt="Four-bar linkage mounted above a playing field with blue and red buttons and a yellow pair of buttons">
+          <figcaption>The linkage above the playing field, with a lever arm reaching the buttons.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="metadata" playsinline>
+            <source src="media/linkage-video.mp4" type="video/mp4">
+            Your browser does not support embedded video.
+          </video>
+          <figcaption>Linkage in motion.</figcaption>
+        </figure>
+      </div>
+
+      <h3>What I did</h3>
+      <div class="card-body">
+        <ul class="points">
+          <li>Designed the four-bar linkage geometry so the coupler point traces the path needed to reach each button.</li>
+          <li>Implemented a PID position controller and tuned the gains on hardware to reduce overshoot and settle quickly on each target.</li>
+          <li>Achieved 95 presses in one minute with 100% accuracy under the game's defined rules.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
