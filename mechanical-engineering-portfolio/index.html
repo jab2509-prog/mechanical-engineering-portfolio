@@ -233,31 +233,68 @@
       <div class="meta">
         <span>Four-bar linkage</span>
         <span>PID control</span>
-        <span>Controller tuning</span>
-        <span>Actuation</span>
+        <span>Inertia matching</span>
+        <span>Gear ratio design</span>
+        <span>Machining</span>
+        <span>3D printing</span>
       </div>
 
       <div class="grid">
         <figure>
-          <img src="media/linkage.webp" alt="Four-bar linkage mounted above a playing field with blue and red buttons and a yellow pair of buttons">
-          <figcaption>The linkage above the playing field, with a lever arm reaching the buttons.</figcaption>
+          <img src="media/linkage-built.webp" width="1114" height="958" loading="lazy" alt="Four-bar linkage with metal links, a purple 3D-printed button presser and a gear motor, mounted on a board with blue, red and yellow buttons">
+          <figcaption>The built linkage on the playing field, with the 3D-printed button-pressing mechanism in purple.</figcaption>
         </figure>
+        <figure>
+          <img src="media/linkage-cad-side.webp" width="1070" height="938" loading="lazy" alt="Side view of the linkage CAD assembly showing the motor, gears, links, standoffs and button presser in front of the playing field">
+          <figcaption>CAD side view: motor, gears, links, and button presser stacked in front of the playing field.</figcaption>
+        </figure>
+      </div>
+
+      <figure style="margin-top:20px">
+        <img src="media/linkage-cad-labeled.webp" width="1327" height="549" loading="lazy" alt="Labeled front view of the linkage CAD showing the input link, output link, Pololu motor, Pololu motor L-bracket and custom L-bracket">
+        <figcaption>Labeled CAD front view: input and output links, Pololu motor, motor L-bracket, and custom L-bracket.</figcaption>
+      </figure>
+
+      <h3>Sizing the gears</h3>
+      <div class="grid">
+        <figure>
+          <img src="media/linkage-gears.webp" width="1131" height="982" loading="lazy" alt="CAD close-up of the motor and meshing gear pair that drives the input link">
+          <figcaption>The gear pair between the Pololu motor and the input link.</figcaption>
+        </figure>
+        <div class="card-body" style="border-left:4px solid var(--accent)">
+          <h3 style="margin-top:0">1:1.5 gear ratio</h3>
+          <p style="margin:0">We chose the gear ratio using two calculations, which led us to the 1:1.5 ratio we needed.</p>
+          <ul class="points">
+            <li><strong>Inertia matching:</strong> comparing the inertia of the motor with that of the linkage it drives.</li>
+            <li><strong>Maximum torque:</strong> checking the torque the linkage needs against what the motor can deliver.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Build and results</h3>
+      <div class="grid">
         <figure>
           <video controls preload="metadata" playsinline>
             <source src="media/linkage-video.mp4" type="video/mp4">
             Your browser does not support embedded video.
           </video>
-          <figcaption>Linkage in motion.</figcaption>
+          <figcaption>Linkage in motion, with the lighter 3D-printed link (black) fitted.</figcaption>
         </figure>
-      </div>
-
-      <h3>What I did</h3>
-      <div class="card-body">
-        <ul class="points">
-          <li>Designed the four-bar linkage geometry so the coupler point traces the path needed to reach each button.</li>
-          <li>Implemented a PID position controller and tuned the gains on hardware to reduce overshoot and settle quickly on each target.</li>
-          <li>Achieved 95 presses in one minute with 100% accuracy under the game's defined rules.</li>
-        </ul>
+        <div class="card-body">
+          <h3 style="margin-top:0">How it was built</h3>
+          <ul class="points">
+            <li><strong>Links:</strong> machined, then one was replaced with a 3D-printed link to reduce weight.</li>
+            <li><strong>Button presser:</strong> a custom 3D-printed button-pressing mechanism.</li>
+            <li><strong>Joints:</strong> washers and thrust bearings, so the links rotate smoothly.</li>
+            <li><strong>Drive:</strong> a Pololu motor with purchased gears.</li>
+          </ul>
+          <h3>What I did</h3>
+          <ul class="points">
+            <li>Designed the four-bar linkage geometry so the coupler point traces the path needed to reach each button.</li>
+            <li>Implemented a PID position controller and tuned the gains on hardware to reduce overshoot and settle quickly on each target.</li>
+            <li>Achieved 95 presses in one minute with 100% accuracy under the game's defined rules.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
