@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joseph Berbner — Mechanical Engineering Portfolio</title>
-  <meta name="description" content="Mechanical engineering projects: a linear actuator for bike vibration isolation, an injection-molded toy car, a PID-controlled four-bar linkage, and a custom speculum holder.">
+  <meta name="description" content="Mechanical engineering projects: a linear actuator for bike vibration isolation, a PID-controlled four-bar linkage, an injection-molded toy car, and a custom speculum holder.">
   <style>
     :root {
       --bg: #f5f4f0;
@@ -70,8 +70,8 @@
     <p>Hands-on mechanical design, controls, and manufacturing. Four projects covering motion control, vibration isolation, molding, and medical device design.</p>
     <nav class="index">
       <a href="#actuator">01 · Bike Linear Actuator</a>
-      <a href="#toy-car">02 · Injection-Molded Toy Car</a>
-      <a href="#linkage">03 · Four-Bar Linkage</a>
+      <a href="#linkage">02 · Four-Bar Linkage</a>
+      <a href="#toy-car">03 · Injection-Molded Toy Car</a>
       <a href="#speculum">04 · Speculum Holder</a>
     </nav>
   </div>
@@ -131,103 +131,9 @@
   </section>
 
   <!-- 02 -->
-  <section class="project" id="toy-car">
-    <div class="wrap">
-      <p class="eyebrow">Project 02 · Manufacturing · MECE E3610</p>
-      <h2>Injection-Molded Toy Car (Bugatti Type 35)</h2>
-      <p class="lede">A team project for Materials and Processes in Manufacturing: a toy car modeled on the Bugatti Type 35, with each part made by a different process.</p>
-      <div class="meta">
-        <span>CAD</span>
-        <span>Injection molding</span>
-        <span>Silicone casting</span>
-        <span>3D printing</span>
-        <span>Steel stock</span>
-      </div>
-
-      <figure>
-        <img src="media/car-finished.webp" width="1600" height="1058" alt="Finished toy Bugatti Type 35 with a blue cast body, black 3D-printed cockpit and white injection-molded wheels">
-        <figcaption>The finished car: cast body, 3D-printed cockpit, injection-molded wheels, and steel axles.</figcaption>
-      </figure>
-
-      <h3>From CAD to mold</h3>
-      <div class="grid">
-        <figure>
-          <img src="media/car-cad.webp" width="1000" height="750" loading="lazy" alt="CAD assembly of the toy car with a dark blue lofted body, cockpit and four wheels">
-          <figcaption>CAD assembly of the body, cockpit, and wheels.</figcaption>
-        </figure>
-        <figure>
-          <img src="media/car-body-mold-cad.webp" width="1000" height="750" loading="lazy" alt="CAD view of one half of the car body mold, showing the body-shaped cavity and corner alignment features">
-          <figcaption>CAD of one half of the body mold, with alignment features at the corners.</figcaption>
-        </figure>
-      </div>
-
-      <h3>Casting the body</h3>
-      <div class="grid">
-        <figure>
-          <img src="media/car-body-mold.webp" width="1000" height="750" loading="lazy" alt="White body mold half with alignment pins at each corner and a black insert at the cockpit position">
-          <figcaption>The real mold half, with an insert that forms the cockpit opening.</figcaption>
-        </figure>
-        <figure>
-          <img src="media/car-body-cast.webp" width="1000" height="750" loading="lazy" alt="Blue cast car body out of the mold, with the cockpit insert and excess material from the mold openings still attached">
-          <figcaption>The cast body out of the mold, before the excess material was trimmed.</figcaption>
-        </figure>
-      </div>
-
-      <h3>Molding the wheels</h3>
-      <div class="grid">
-        <figure>
-          <img src="media/car-wheel-mold.webp" width="1000" height="750" loading="lazy" alt="Two halves of a metal injection mold, each with a circular wheel cavity">
-          <figcaption>The two-part injection mold for the wheels.</figcaption>
-        </figure>
-        <figure>
-          <img src="media/car-wheel.webp" width="1000" height="750" loading="lazy" alt="Close-up of a white injection-molded wheel mounted on its axle">
-          <figcaption>A molded wheel fitted to its axle.</figcaption>
-        </figure>
-      </div>
-
-      <h3>Printing the cockpit</h3>
-      <div class="grid">
-        <figure>
-          <img src="media/car-cockpit-cad.webp" width="1000" height="750" loading="lazy" alt="Digital model of the cockpit with seat and steering wheel, prepared for 3D printing">
-          <figcaption>The cockpit model prepared for 3D printing.</figcaption>
-        </figure>
-        <figure>
-          <img src="media/car-cockpit.webp" width="1000" height="750" loading="lazy" alt="Black 3D-printed cockpit with a ribbed seat and steering wheel">
-          <figcaption>The printed cockpit, with its seat and steering wheel.</figcaption>
-        </figure>
-      </div>
-
-      <div class="card-body" style="margin-top:28px">
-        <h3 style="margin-top:0">Part-by-part process</h3>
-        <ul class="points">
-          <li><strong>Wheels:</strong> injection molded in a two-part mold designed for easy demolding and accurate dimensions.</li>
-          <li><strong>Axles:</strong> cut from steel stock.</li>
-          <li><strong>Body:</strong> silicone cast in a mold with two vent holes and a split-line funnel so the silicone fills the cavity without trapped air.</li>
-          <li><strong>Cockpit:</strong> 3D printed. The first print broke at the wheel brim, so we thickened the brim and reprinted it.</li>
-        </ul>
-
-        <h3>Design</h3>
-        <ul class="points">
-          <li>The body was built as a single lofted surface from sketches of four car views.</li>
-          <li>The cockpit was made with a series of combine cuts to form a plug, then detailed.</li>
-          <li>Two wheel versions were modeled: a simplified one for easier molding, and a spoked one.</li>
-        </ul>
-
-        <h3>Challenges and lessons</h3>
-        <ul class="points">
-          <li>The clear casting resin showed air bubbles, so we switched to a blue-tinted material to hide the remaining ones. The bubbles were cosmetic and did not affect function.</li>
-          <li>Sharing CAD files across the team let each member finish their part on time and fit them together at assembly.</li>
-          <li>Next time: add a grille or exhaust pipe to the body, which would need a more complex mold.</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 03 -->
   <section class="project" id="linkage">
     <div class="wrap">
-      <p class="eyebrow">Project 03 · Controls &amp; Mechanisms</p>
+      <p class="eyebrow">Project 02 · Controls &amp; Mechanisms</p>
       <h2>Four-Bar Linkage with PID Control</h2>
       <p class="lede">A four-bar linkage driven under closed-loop PID control to press buttons on a playing field, positioning the end effector accurately onto each target.</p>
       <div class="meta">
@@ -316,6 +222,100 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="project" id="toy-car">
+    <div class="wrap">
+      <p class="eyebrow">Project 03 · Manufacturing · MECE E3610</p>
+      <h2>Injection-Molded Toy Car (Bugatti Type 35)</h2>
+      <p class="lede">A team project for Materials and Processes in Manufacturing: a toy car modeled on the Bugatti Type 35, with each part made by a different process.</p>
+      <div class="meta">
+        <span>CAD</span>
+        <span>Injection molding</span>
+        <span>Silicone casting</span>
+        <span>3D printing</span>
+        <span>Steel stock</span>
+      </div>
+
+      <figure>
+        <img src="media/car-finished.webp" width="1600" height="1058" alt="Finished toy Bugatti Type 35 with a blue cast body, black 3D-printed cockpit and white injection-molded wheels">
+        <figcaption>The finished car: cast body, 3D-printed cockpit, injection-molded wheels, and steel axles.</figcaption>
+      </figure>
+
+      <h3>From CAD to mold</h3>
+      <div class="grid">
+        <figure>
+          <img src="media/car-cad.webp" width="1000" height="750" loading="lazy" alt="CAD assembly of the toy car with a dark blue lofted body, cockpit and four wheels">
+          <figcaption>CAD assembly of the body, cockpit, and wheels.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/car-body-mold-cad.webp" width="1000" height="750" loading="lazy" alt="CAD view of one half of the car body mold, showing the body-shaped cavity and corner alignment features">
+          <figcaption>CAD of one half of the body mold, with alignment features at the corners.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Casting the body</h3>
+      <div class="grid">
+        <figure>
+          <img src="media/car-body-mold.webp" width="1000" height="750" loading="lazy" alt="White body mold half with alignment pins at each corner and a black insert at the cockpit position">
+          <figcaption>The real mold half, with an insert that forms the cockpit opening.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/car-body-cast.webp" width="1000" height="750" loading="lazy" alt="Blue cast car body out of the mold, with the cockpit insert and excess material from the mold openings still attached">
+          <figcaption>The cast body out of the mold, before the excess material was trimmed.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Molding the wheels</h3>
+      <div class="grid">
+        <figure>
+          <img src="media/car-wheel-mold.webp" width="1000" height="750" loading="lazy" alt="Two halves of a metal injection mold, each with a circular wheel cavity">
+          <figcaption>The two-part injection mold for the wheels.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/car-wheel.webp" width="1000" height="750" loading="lazy" alt="Close-up of a white injection-molded wheel mounted on its axle">
+          <figcaption>A molded wheel fitted to its axle.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Printing the cockpit</h3>
+      <div class="grid">
+        <figure>
+          <img src="media/car-cockpit-cad.webp" width="1000" height="750" loading="lazy" alt="Digital model of the cockpit with seat and steering wheel, prepared for 3D printing">
+          <figcaption>The cockpit model prepared for 3D printing.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/car-cockpit.webp" width="1000" height="750" loading="lazy" alt="Black 3D-printed cockpit with a ribbed seat and steering wheel">
+          <figcaption>The printed cockpit, with its seat and steering wheel.</figcaption>
+        </figure>
+      </div>
+
+      <div class="card-body" style="margin-top:28px">
+        <h3 style="margin-top:0">Part-by-part process</h3>
+        <ul class="points">
+          <li><strong>Wheels:</strong> injection molded in a two-part mold designed for easy demolding and accurate dimensions.</li>
+          <li><strong>Axles:</strong> cut from steel stock.</li>
+          <li><strong>Body:</strong> silicone cast in a mold with two vent holes and a split-line funnel so the silicone fills the cavity without trapped air.</li>
+          <li><strong>Cockpit:</strong> 3D printed. The first print broke at the wheel brim, so we thickened the brim and reprinted it.</li>
+        </ul>
+
+        <h3>Design</h3>
+        <ul class="points">
+          <li>The body was built as a single lofted surface from sketches of four car views.</li>
+          <li>The cockpit was made with a series of combine cuts to form a plug, then detailed.</li>
+          <li>Two wheel versions were modeled: a simplified one for easier molding, and a spoked one.</li>
+        </ul>
+
+        <h3>Challenges and lessons</h3>
+        <ul class="points">
+          <li>The clear casting resin showed air bubbles, so we switched to a blue-tinted material to hide the remaining ones. The bubbles were cosmetic and did not affect function.</li>
+          <li>Sharing CAD files across the team let each member finish their part on time and fit them together at assembly.</li>
+          <li>Next time: add a grille or exhaust pipe to the body, which would need a more complex mold.</li>
+        </ul>
+      </div>
+
     </div>
   </section>
 
