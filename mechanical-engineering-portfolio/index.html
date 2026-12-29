@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joseph Berbner — Mechanical Engineering Portfolio</title>
-  <meta name="description" content="Mechanical engineering projects: a linear actuator for bike vibration isolation, a PID-controlled four-bar linkage, an injection-molded toy car, and a custom speculum holder.">
+  <meta name="description" content="Mechanical engineering projects: a linear actuator for bike vibration isolation, a PID-controlled four-bar linkage, an injection-molded toy car, a custom speculum holder, and a PI temperature controller.">
   <style>
     :root {
       --bg: #f5f4f0;
@@ -67,12 +67,13 @@
   <div class="wrap">
     <span class="tag">Mechanical Engineering · Columbia University</span>
     <h1>Joseph Berbner</h1>
-    <p>Hands-on mechanical design, controls, and manufacturing. Four projects covering motion control, vibration isolation, molding, and medical device design.</p>
+    <p>Hands-on mechanical design, controls, and manufacturing. Five projects covering motion control, vibration isolation, molding, medical device design, and thermal control.</p>
     <nav class="index">
       <a href="#actuator">01 · Bike Linear Actuator</a>
       <a href="#linkage">02 · Four-Bar Linkage</a>
       <a href="#toy-car">03 · Injection-Molded Toy Car</a>
       <a href="#speculum">04 · Speculum Holder</a>
+      <a href="#thermal-control">05 · Thermal Control System</a>
     </nav>
   </div>
 </header>
@@ -362,6 +363,72 @@
         </ul>
 
         <p style="font-size:0.85rem;color:var(--muted);margin-top:16px">Sources: <a href="https://uwm.edu/animal-care/?p=207">UWM Animal Care, adult rabbit weight</a>; <a href="https://arcjournals.org/pdfs/ajavs/v2-i1/2.pdf">ARC Journal of Animal and Veterinary Sciences, 3D skull measurements by sex</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="project" id="thermal-control">
+    <div class="wrap">
+      <p class="eyebrow">Project 05 · Controls · Group Project</p>
+      <h2>PI Temperature Control of a Thermal Chamber</h2>
+      <p class="lede">A group project completed by a team of three: we modeled a heated chamber, such as a benchtop oven, and designed and simulated a controller that holds it at 50 °C when the room temperature changes.</p>
+      <div class="meta">
+        <span>Group project, team of 3</span>
+        <span>System modeling</span>
+        <span>PI control</span>
+        <span>Pole placement</span>
+        <span>State space</span>
+        <span>Simulation</span>
+      </div>
+
+      <div class="grid">
+        <figure>
+          <img src="media/controls-system.webp" width="1494" height="664" loading="lazy" alt="Diagram of the thermal system with heater power as input, chamber temperature as output, heat loss, and ambient temperature as a disturbance">
+          <figcaption>The system: heater power in, heat loss out, and room temperature as the disturbance.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/controls-blocks.webp" width="1120" height="794" loading="lazy" alt="Block diagrams of the open-loop system and of the closed-loop system with a PI controller, a 0 to 1000 watt heater and sensor feedback">
+          <figcaption>Block diagrams without feedback (top) and with PI feedback control (bottom).</figcaption>
+        </figure>
+      </div>
+
+      <h3>Simulated results</h3>
+      <div class="card-body" style="border-left:4px solid var(--accent)">
+        <ul class="points" style="margin-top:0">
+          <li><strong>Settling time:</strong> 62 s, against a limit of 300 s.</li>
+          <li><strong>Rise time:</strong> 43 s, against a limit of 100 s.</li>
+          <li><strong>Overshoot:</strong> 0.3%, against a limit of 5%.</li>
+          <li><strong>Steady-state error:</strong> zero.</li>
+          <li><strong>Stability:</strong> 76.2° phase margin and 11.3 s delay margin.</li>
+        </ul>
+      </div>
+
+      <div class="grid" style="margin-top:20px">
+        <figure>
+          <img src="media/controls-final.webp" width="844" height="1258" loading="lazy" alt="Three plots showing room temperature steps, chamber temperature with and without PI control, and heater power">
+          <figcaption>When the room temperature changes, the PI controller (blue) returns the chamber to 50 °C. Without feedback (green), it drifts by 5 °C.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/controls-robust.webp" width="840" height="1212" loading="lazy" alt="Three plots of chamber temperature and heater power with thermal capacitance and resistance varied by plus and minus 20 percent">
+          <figcaption>The same controller with the chamber's thermal properties varied by ±20%. The one case that drops to 47 °C is limited by the 1000 W heater, not by the controller.</figcaption>
+        </figure>
+      </div>
+
+      <div class="card-body" style="margin-top:20px">
+        <h3 style="margin-top:0">What we did</h3>
+        <ul class="points">
+          <li><strong>Modeling:</strong> derived the chamber's transfer functions from an energy balance, then checked them against a state-space model.</li>
+          <li><strong>Controller design:</strong> chose PI control because proportional control alone would leave a steady-state error, and set the gains by pole placement (K<sub>p</sub> = 108.3 W/K, K<sub>i</sub> = 6.15 W/(K·s)).</li>
+          <li><strong>Tuning:</strong> compared design settling times from 20 to 150 s and selected 60 s. Faster designs gained little because the heater was already at full power.</li>
+          <li><strong>Anti-windup:</strong> paused the integrator while the heater was at its limit. Without this, overshoot rises from 0.3% to 27%.</li>
+        </ul>
+
+        <h3>Limits and next steps</h3>
+        <ul class="points">
+          <li>The results come from simulation, with an ideal sensor and heater. The next step would be to add sensor lag and noise, then test on a physical chamber.</li>
+          <li>The heater cannot cool, and its 1000 W limit means 50 °C can only be held when the room is at 10 °C or warmer.</li>
+        </ul>
       </div>
     </div>
   </section>
